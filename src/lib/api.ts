@@ -11,6 +11,11 @@ const API_BASE_URL =
   (Constants.expoConfig?.extra as { apiBaseUrl?: string } | undefined)?.apiBaseUrl ??
   "http://localhost:8000/api/v1";
 
+// Log de diagnóstico: ver en la consola de Metro qué URL realmente quedó
+// resuelta para la build actual (útil cuando el .env no se cargó o la
+// caché de Metro está sirviendo un valor viejo).
+console.log("[API] baseURL =", API_BASE_URL);
+
 export const ACCESS_TOKEN_KEY = "biometric_access_token";
 export const REFRESH_TOKEN_KEY = "biometric_refresh_token";
 export const USER_KEY = "biometric_user";
@@ -107,6 +112,17 @@ api.interceptors.response.use(
     const original = error.config as AxiosRequestConfig & { _retry?: boolean };
     const status = error.response?.status;
     const url = original?.url ?? "";
+
+    // Log de diagnóstico para CUALQUIER error que pase por axios. El "Network
+    // Error" típico no trae response → status undefined y error.code = ERR_NETWORK.
+    console.warn("[API ERROR]", {
+      fullUrl: `${original?.baseURL ?? ""}${url}`,
+      method: original?.method?.toUpperCase(),
+      code: error.code,
+      status,
+      message: error.message,
+      responseData: error.response?.data,
+    });
 
     const isAuthEndpoint =
       url.includes("/auth/token/") || url.includes("/auth/token/refresh/");

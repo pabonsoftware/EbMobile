@@ -36,6 +36,9 @@ export function LoginScreen({ navigation }: AuthStackScreenProps<"Login">) {
       await login({ username, password });
       // El RootNavigator detecta isAuthenticated y monta el Drawer.
     } catch (err) {
+      // Diagnóstico explícito desde el call site del login (complementa el
+      // interceptor de api.ts y permite identificar el origen en la consola).
+      console.warn("[LOGIN] error:", err);
       setError(getApiErrorMessage(err, "Credenciales inválidas"));
     } finally {
       setLoading(false);

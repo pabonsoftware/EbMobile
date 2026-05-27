@@ -32,7 +32,7 @@
       "expo-secure-store"
     ],
     "extra": {
-      "apiBaseUrl": "http://localhost:8000/api/v1",
+      "apiBaseUrl": "https://www.biometricospabon.com/api/v1",
       "eas": {
         "projectId": "2d8d8945-e275-412f-9570-1352c5748bf7"
       }
